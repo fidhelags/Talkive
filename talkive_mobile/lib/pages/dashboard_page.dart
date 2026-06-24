@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'app_colors.dart';
 import 'top_bar.dart';
 import 'dart:async';
+import 'chatbot_page.dart';
 
 class DashboardPage extends StatefulWidget {
   final int userId;
@@ -141,6 +142,17 @@ class _DashboardPageState extends State<DashboardPage>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.dark,
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => ChatbotPage(userId: widget.userId)),
+          );
+        },
+        backgroundColor: AppColors.orange,
+        elevation: 4,
+        child: const Icon(Icons.mark_chat_unread_rounded, color: Colors.white),
+      ),
       body: Stack(
         children: [
           Positioned(
