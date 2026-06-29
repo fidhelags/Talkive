@@ -3,6 +3,7 @@ import '../services/session_service.dart';
 import 'main_navigation.dart';
 import 'landing_page.dart';
 import 'package:http/http.dart' as http;
+import 'package:talkive_mobile/config.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -50,7 +51,7 @@ class _SplashScreenState extends State<SplashScreen>
     if (session != null) {
       try {
         final response = await http.get(
-          Uri.parse('http://10.0.2.2:8080/api/users/${session['userId']}'),
+          Uri.parse('${AppConfig.baseUrl}/api/users/${session['userId']}'),
         );
         if (response.statusCode != 200) {
           await SessionService.clearSession();

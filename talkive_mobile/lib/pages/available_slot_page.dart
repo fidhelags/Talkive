@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'app_colors.dart';
 import 'top_bar.dart';
 import 'dart:async';
+import 'package:talkive_mobile/config.dart';
 
 class AvailableSlotPage extends StatefulWidget {
   final int userId;
@@ -51,7 +52,7 @@ class _AvailableSlotPageState extends State<AvailableSlotPage> {
       }
 
       final uri = Uri.parse(
-        'http://10.0.2.2:8080/api/slots',
+        '${AppConfig.baseUrl}/api/slots',
       ).replace(queryParameters: params.isNotEmpty ? params : null);
 
       final response = await http.get(uri);
@@ -74,7 +75,7 @@ class _AvailableSlotPageState extends State<AvailableSlotPage> {
     try {
       final response = await http.post(
         Uri.parse(
-          'http://10.0.2.2:8080/api/bookings',
+          '${AppConfig.baseUrl}/api/bookings',
         ), // tetap 10.0.2.2 untuk API call dari app
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({
@@ -467,24 +468,24 @@ class _AvailableSlotPageState extends State<AvailableSlotPage> {
   }
 
   List<Map<String, dynamic>> get _paginatedSlots {
-  final startIndex = (_currentPage - 1) * _itemsPerPage;
+    final startIndex = (_currentPage - 1) * _itemsPerPage;
 
-  if (startIndex >= _slots.length) {
-    return [];
+    if (startIndex >= _slots.length) {
+      return [];
+    }
+
+    final endIndex = startIndex + _itemsPerPage;
+
+    return _slots.sublist(
+      startIndex,
+      endIndex > _slots.length ? _slots.length : endIndex,
+    );
   }
 
-  final endIndex = startIndex + _itemsPerPage;
-
-  return _slots.sublist(
-    startIndex,
-    endIndex > _slots.length ? _slots.length : endIndex,
-  );
-}
-
-int get _totalPages {
-  if (_slots.isEmpty) return 1;
-  return (_slots.length / _itemsPerPage).ceil();
-}
+  int get _totalPages {
+    if (_slots.isEmpty) return 1;
+    return (_slots.length / _itemsPerPage).ceil();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -801,62 +802,59 @@ int get _totalPages {
                     ),
             ),
             if (_slots.isNotEmpty)
-            Container(
-              padding: const EdgeInsets.symmetric(
-                vertical: 12,
-                horizontal: 24,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  IconButton(
-                    onPressed: _currentPage > 1
-                        ? () {
-                            setState(() {
-                              _currentPage--;
-                            });
-                          }
-                        : null,
-                    icon: const Icon(
-                      Icons.chevron_left,
-                      color: Colors.white,
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 12,
+                  horizontal: 24,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    IconButton(
+                      onPressed: _currentPage > 1
+                          ? () {
+                              setState(() {
+                                _currentPage--;
+                              });
+                            }
+                          : null,
+                      icon: const Icon(Icons.chevron_left, color: Colors.white),
                     ),
-                  ),
 
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.surface,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      'Page $_currentPage of $_totalPages',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        'Page $_currentPage of $_totalPages',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
-                  ),
 
-                  IconButton(
-                    onPressed: _currentPage < _totalPages
-                        ? () {
-                            setState(() {
-                              _currentPage++;
-                            });
-                          }
-                        : null,
-                    icon: const Icon(
-                      Icons.chevron_right,
-                      color: Colors.white,
+                    IconButton(
+                      onPressed: _currentPage < _totalPages
+                          ? () {
+                              setState(() {
+                                _currentPage++;
+                              });
+                            }
+                          : null,
+                      icon: const Icon(
+                        Icons.chevron_right,
+                        color: Colors.white,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
           ],
         ),
       ),

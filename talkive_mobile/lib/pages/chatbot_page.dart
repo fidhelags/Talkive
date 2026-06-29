@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import '../services/chatbot_service.dart';
-import '../services/user_session.dart';
-import '../core/app_colors.dart'; 
+import '../core/app_colors.dart';
 
 class ChatbotPage extends StatefulWidget {
-  final int userId; 
+  final int userId;
 
   const ChatbotPage({Key? key, required this.userId}) : super(key: key);
 
@@ -17,14 +16,14 @@ class _ChatbotPageState extends State<ChatbotPage> {
   final ChatbotService _chatbotService = ChatbotService();
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
-  
+
   List<Map<String, dynamic>> _messages = [];
   bool _isLoading = false;
-  
+
   String _selectedMode = 'general';
   String _selectedLanguage = 'English';
 
-  int get _currentUserId => widget.userId; 
+  int get _currentUserId => widget.userId;
   int? get _currentTutorId => null;
 
   @override
@@ -44,8 +43,9 @@ class _ChatbotPageState extends State<ChatbotPage> {
         _messages = history;
         if (_messages.isEmpty) {
           _messages.add({
-            'sender': 'bot', 
-            'text': 'Hello! I am your AI Learning Assistant. How can I help you practice today?'
+            'sender': 'bot',
+            'text':
+                'Hello! I am your AI Learning Assistant. How can I help you practice today?',
           });
         }
       });
@@ -117,25 +117,54 @@ class _ChatbotPageState extends State<ChatbotPage> {
   List<DropdownMenuItem<String>> _buildModeDropdownItems() {
     return [
       const DropdownMenuItem(value: 'general', child: Text('💬 General Chat')),
-      
+
       // Header Student (Tidak bisa diklik)
       const DropdownMenuItem(
-        value: 'header_student', 
-        enabled: false, 
-        child: Text('👨‍🎓 For Student', style: TextStyle(color: AppColors.textGray, fontWeight: FontWeight.bold, fontSize: 12))
+        value: 'header_student',
+        enabled: false,
+        child: Text(
+          '👨‍🎓 For Student',
+          style: TextStyle(
+            color: AppColors.textGray,
+            fontWeight: FontWeight.bold,
+            fontSize: 12,
+          ),
+        ),
       ),
-      const DropdownMenuItem(value: 'roleplay', child: Text('   🎭 Roleplay Partner')),
-      const DropdownMenuItem(value: 'grammar', child: Text('   📝 Grammar Checker')),
-      const DropdownMenuItem(value: 'vocabulary', child: Text('   🧩 Vocabulary Builder')),
-      
+      const DropdownMenuItem(
+        value: 'roleplay',
+        child: Text('   🎭 Roleplay Partner'),
+      ),
+      const DropdownMenuItem(
+        value: 'grammar',
+        child: Text('   📝 Grammar Checker'),
+      ),
+      const DropdownMenuItem(
+        value: 'vocabulary',
+        child: Text('   🧩 Vocabulary Builder'),
+      ),
+
       // Header Tutor (Tidak bisa diklik)
       const DropdownMenuItem(
-        value: 'header_tutor', 
-        enabled: false, 
-        child: Text('👩‍🏫 For Tutor', style: TextStyle(color: AppColors.textGray, fontWeight: FontWeight.bold, fontSize: 12))
+        value: 'header_tutor',
+        enabled: false,
+        child: Text(
+          '👩‍🏫 For Tutor',
+          style: TextStyle(
+            color: AppColors.textGray,
+            fontWeight: FontWeight.bold,
+            fontSize: 12,
+          ),
+        ),
       ),
-      const DropdownMenuItem(value: 'lesson_plan', child: Text('   📚 Lesson Plan Gen')),
-      const DropdownMenuItem(value: 'task_generator', child: Text('   📋 Task Generator')),
+      const DropdownMenuItem(
+        value: 'lesson_plan',
+        child: Text('   📚 Lesson Plan Gen'),
+      ),
+      const DropdownMenuItem(
+        value: 'task_generator',
+        child: Text('   📋 Task Generator'),
+      ),
     ];
   }
 
@@ -146,16 +175,22 @@ class _ChatbotPageState extends State<ChatbotPage> {
       appBar: AppBar(
         backgroundColor: AppColors.dark,
         elevation: 0,
-        title: const Text('AI Assistant', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: const Text(
+          'AI Assistant',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
         iconTheme: const IconThemeData(color: Colors.white),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh, color: Colors.white),
             onPressed: () async {
-              await _chatbotService.clearHistory(userId: _currentUserId, tutorId: _currentTutorId);
+              await _chatbotService.clearHistory(
+                userId: _currentUserId,
+                tutorId: _currentTutorId,
+              );
               _loadHistory();
             },
-          )
+          ),
         ],
       ),
       body: Column(
@@ -165,7 +200,9 @@ class _ChatbotPageState extends State<ChatbotPage> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
               color: AppColors.surface, // Kotak dropdown sesuai surface theme
-              border: Border(bottom: BorderSide(color: Colors.white.withOpacity(0.05))),
+              border: Border(
+                bottom: BorderSide(color: Colors.white.withOpacity(0.05)),
+              ),
             ),
             child: Row(
               children: [
@@ -180,17 +217,22 @@ class _ChatbotPageState extends State<ChatbotPage> {
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
                         isExpanded: true,
-                        dropdownColor: AppColors.surface, // Warna pop-up dropdown
+                        dropdownColor:
+                            AppColors.surface, // Warna pop-up dropdown
                         iconEnabledColor: Colors.white,
-                        style: const TextStyle(color: Colors.white, fontSize: 13),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                        ),
                         value: _selectedLanguage,
                         items: _languageOptions.map((lang) {
                           return DropdownMenuItem(
-                            value: lang['value'], 
-                            child: Text(lang['label']!)
+                            value: lang['value'],
+                            child: Text(lang['label']!),
                           );
                         }).toList(),
-                        onChanged: (val) => setState(() => _selectedLanguage = val!),
+                        onChanged: (val) =>
+                            setState(() => _selectedLanguage = val!),
                       ),
                     ),
                   ),
@@ -209,7 +251,10 @@ class _ChatbotPageState extends State<ChatbotPage> {
                         isExpanded: true,
                         dropdownColor: AppColors.surface,
                         iconEnabledColor: Colors.white,
-                        style: const TextStyle(color: Colors.white, fontSize: 13),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                        ),
                         value: _selectedMode,
                         items: _buildModeDropdownItems(),
                         onChanged: (val) {
@@ -225,7 +270,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
               ],
             ),
           ),
-          
+
           // --- BAGIAN LIST CHAT ---
           Expanded(
             child: ListView.builder(
@@ -236,30 +281,50 @@ class _ChatbotPageState extends State<ChatbotPage> {
                 final msg = _messages[index];
                 final isUser = msg['sender'] == 'user';
                 return Align(
-                  alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+                  alignment: isUser
+                      ? Alignment.centerRight
+                      : Alignment.centerLeft,
                   child: Container(
                     margin: const EdgeInsets.only(bottom: 16),
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: isUser ? AppColors.orange : AppColors.surface, // Warna Bubble
+                      color: isUser
+                          ? AppColors.orange
+                          : AppColors.surface, // Warna Bubble
                       borderRadius: BorderRadius.only(
                         topLeft: const Radius.circular(20),
                         topRight: const Radius.circular(20),
-                        bottomLeft: isUser ? const Radius.circular(20) : const Radius.circular(4),
-                        bottomRight: isUser ? const Radius.circular(4) : const Radius.circular(20),
+                        bottomLeft: isUser
+                            ? const Radius.circular(20)
+                            : const Radius.circular(4),
+                        bottomRight: isUser
+                            ? const Radius.circular(4)
+                            : const Radius.circular(20),
                       ),
                     ),
-                    constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.8),
-                    child: isUser 
+                    constraints: BoxConstraints(
+                      maxWidth: MediaQuery.of(context).size.width * 0.8,
+                    ),
+                    child: isUser
                         ? Text(
-                            msg['text'], 
-                            style: const TextStyle(color: Colors.white, fontSize: 14)
+                            msg['text'],
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 14,
+                            ),
                           )
                         : MarkdownBody(
                             data: msg['text'],
                             styleSheet: MarkdownStyleSheet(
-                              p: const TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
-                              strong: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+                              p: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                                height: 1.5,
+                              ),
+                              strong: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                              ),
                               listBullet: const TextStyle(color: Colors.white),
                             ),
                           ),
@@ -268,15 +333,19 @@ class _ChatbotPageState extends State<ChatbotPage> {
               },
             ),
           ),
-          
+
           // Indikator Loading
-          if (_isLoading) 
+          if (_isLoading)
             const Padding(
-              padding: EdgeInsets.all(8.0), 
+              padding: EdgeInsets.all(8.0),
               child: SizedBox(
-                width: 20, height: 20, 
-                child: CircularProgressIndicator(color: AppColors.orange, strokeWidth: 2)
-              )
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  color: AppColors.orange,
+                  strokeWidth: 2,
+                ),
+              ),
             ),
 
           // --- BAGIAN INPUT TEXT ---
@@ -284,7 +353,9 @@ class _ChatbotPageState extends State<ChatbotPage> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             decoration: BoxDecoration(
               color: AppColors.dark,
-              border: Border(top: BorderSide(color: Colors.white.withOpacity(0.05))),
+              border: Border(
+                top: BorderSide(color: Colors.white.withOpacity(0.05)),
+              ),
             ),
             child: Row(
               children: [
@@ -297,7 +368,10 @@ class _ChatbotPageState extends State<ChatbotPage> {
                       hintStyle: const TextStyle(color: AppColors.textGray),
                       filled: true,
                       fillColor: AppColors.surface,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 14,
+                      ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(30),
                         borderSide: BorderSide.none,
@@ -314,12 +388,16 @@ class _ChatbotPageState extends State<ChatbotPage> {
                       color: AppColors.orange,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.send_rounded, color: Colors.white, size: 20),
+                    child: const Icon(
+                      Icons.send_rounded,
+                      color: Colors.white,
+                      size: 20,
+                    ),
                   ),
                 ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );

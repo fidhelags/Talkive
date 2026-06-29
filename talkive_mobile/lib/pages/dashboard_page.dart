@@ -6,6 +6,7 @@ import 'app_colors.dart';
 import 'top_bar.dart';
 import 'dart:async';
 import 'chatbot_page.dart';
+import 'package:talkive_mobile/config.dart';
 
 class DashboardPage extends StatefulWidget {
   final int userId;
@@ -105,7 +106,7 @@ class _DashboardPageState extends State<DashboardPage>
 
     try {
       final response = await http.get(
-        Uri.parse('http://10.0.2.2:8080/api/bookings/user/${widget.userId}'),
+        Uri.parse('${AppConfig.baseUrl}/api/bookings/user/${widget.userId}'),
       );
 
       if (response.statusCode == 200) {
@@ -146,7 +147,9 @@ class _DashboardPageState extends State<DashboardPage>
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => ChatbotPage(userId: widget.userId)),
+            MaterialPageRoute(
+              builder: (context) => ChatbotPage(userId: widget.userId),
+            ),
           );
         },
         backgroundColor: AppColors.orange,
@@ -383,7 +386,6 @@ class _BookingCard extends StatefulWidget {
 }
 
 class _BookingCardState extends State<_BookingCard> {
-  static const String _baseUrl = 'http://10.0.2.2:8080';
   bool _isPaying = false;
 
   Color _statusColor(String status) {
@@ -491,7 +493,7 @@ class _BookingCardState extends State<_BookingCard> {
     setState(() => _isPaying = true);
     try {
       final response = await http.post(
-        Uri.parse('$_baseUrl/api/bookings/$bookingId/repay'),
+        Uri.parse('${AppConfig.baseUrl}/api/bookings/$bookingId/repay'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'source': 'mobile'}),
       );
@@ -694,7 +696,7 @@ class _BookingCardState extends State<_BookingCard> {
     final bookingId = widget.booking['id'] as int?;
 
     final String? reportUrl = bookingId != null
-        ? '$_baseUrl/user/bookings/$bookingId/pdf/view'
+        ? '${AppConfig.baseUrl}/user/bookings/$bookingId/pdf/view'
         : null;
 
     final meetingLink = widget.booking['meetingLink'] as String?;

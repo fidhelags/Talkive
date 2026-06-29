@@ -1,8 +1,9 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:talkive_mobile/config.dart';
 
 class ChatbotService {
-  static const String baseUrl = 'http://10.0.2.2:8080/api';
+  static const String baseUrl = '${AppConfig.baseUrl}/api';
 
   Future<String> sendMessage({
     required String message,
@@ -31,7 +32,10 @@ class ChatbotService {
     }
   }
 
-  Future<List<Map<String, dynamic>>> fetchHistory({int? userId, int? tutorId}) async {
+  Future<List<Map<String, dynamic>>> fetchHistory({
+    int? userId,
+    int? tutorId,
+  }) async {
     String url = '$baseUrl/chat/history?';
     if (userId != null) url += 'userId=$userId';
     if (tutorId != null) url += 'tutorId=$tutorId';
@@ -40,10 +44,14 @@ class ChatbotService {
 
     if (response.statusCode == 200) {
       List<dynamic> data = jsonDecode(response.body);
-      return data.map((e) => {
-        'sender': e['sender'] == 'USER' ? 'user' : 'bot',
-        'text': e['message'] ?? '',
-      }).toList();
+      return data
+          .map(
+            (e) => {
+              'sender': e['sender'] == 'USER' ? 'user' : 'bot',
+              'text': e['message'] ?? '',
+            },
+          )
+          .toList();
     } else {
       throw Exception('Gagal memuat histori');
     }

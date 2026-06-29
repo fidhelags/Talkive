@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:talkive_mobile/config.dart';
 
 class AppColors {
   static const dark = Color(0xFF181818);
@@ -69,7 +70,7 @@ class _SignupPageState extends State<SignupPage> {
     try {
       final response = await http.post(
         Uri.parse(
-          'http://10.0.2.2:8080/api/auth/register',
+          '${AppConfig.baseUrl}/api/auth/register',
         ), // ganti IP sesuai server
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({

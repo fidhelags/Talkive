@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:app_links/app_links.dart';
 import '../services/session_service.dart';
 import 'package:http/http.dart' as http;
+import 'package:talkive_mobile/config.dart';
 
 class MainNavigationPage extends StatefulWidget {
   final int userId;
@@ -83,7 +84,7 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
   Future<void> _onTabTapped(int index) async {
     try {
       final response = await http.get(
-        Uri.parse('http://10.0.2.2:8080/api/users/${widget.userId}'),
+        Uri.parse('${AppConfig.baseUrl}/api/users/${widget.userId}'),
       );
 
       if (response.statusCode != 200) {

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:talkive_mobile/config.dart';
 
 class ForgotPasswordPage extends StatefulWidget {
   const ForgotPasswordPage({super.key});
@@ -21,16 +22,16 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
     final password = _newPasswordController.text;
 
     if (email.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Email wajib diisi')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Email wajib diisi')));
       return;
     }
 
     if (!email.contains('@')) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Format email tidak valid')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Format email tidak valid')));
       return;
     }
 
@@ -52,12 +53,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
     try {
       final response = await http.post(
-        Uri.parse('http://10.0.2.2:8080/api/auth/reset-password'),
+        Uri.parse('${AppConfig.baseUrl}/api/auth/reset-password'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'email': email,
-          'newPassword': password,
-        }),
+        body: jsonEncode({'email': email, 'newPassword': password}),
       );
 
       final data = jsonDecode(response.body);
@@ -67,9 +65,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
       if (response.statusCode == 200) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              data['message'] ?? 'Password berhasil diubah',
-            ),
+            content: Text(data['message'] ?? 'Password berhasil diubah'),
             backgroundColor: Colors.green,
           ),
         );
@@ -80,9 +76,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              data['message'] ?? 'Reset password gagal',
-            ),
+            content: Text(data['message'] ?? 'Reset password gagal'),
             backgroundColor: Colors.redAccent,
           ),
         );
@@ -156,9 +150,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     decoration: BoxDecoration(
                       color: surface,
                       borderRadius: BorderRadius.circular(32),
-                      border: Border.all(
-                        color: Colors.white.withOpacity(0.05),
-                      ),
+                      border: Border.all(color: Colors.white.withOpacity(0.05)),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.30),
@@ -214,9 +206,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                           textGray: textGray,
                           child: TextField(
                             controller: _emailController,
-                            style: const TextStyle(
-                              color: Colors.white,
-                            ),
+                            style: const TextStyle(color: Colors.white),
                             decoration: _inputDecoration(
                               hint: 'name@example.com',
                               icon: Icons.email_outlined,
@@ -235,9 +225,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                           child: TextField(
                             controller: _newPasswordController,
                             obscureText: _obscure,
-                            style: const TextStyle(
-                              color: Colors.white,
-                            ),
+                            style: const TextStyle(color: Colors.white),
                             decoration: _inputDecoration(
                               hint: '••••••••',
                               icon: _obscure
@@ -261,9 +249,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                           width: double.infinity,
                           height: 58,
                           child: ElevatedButton(
-                            onPressed: _loading
-                                ? null
-                                : resetPassword,
+                            onPressed: _loading ? null : resetPassword,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: orange,
                               shape: RoundedRectangleBorder(
@@ -344,21 +330,13 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   }) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: TextStyle(
-        color: Colors.white.withOpacity(0.25),
-      ),
+      hintStyle: TextStyle(color: Colors.white.withOpacity(0.25)),
       filled: true,
       fillColor: dark,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 20,
-        vertical: 18,
-      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
       suffixIcon: GestureDetector(
         onTap: onIconTap,
-        child: Icon(
-          icon,
-          color: textGray,
-        ),
+        child: Icon(icon, color: textGray),
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(18),
@@ -366,16 +344,11 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(18),
-        borderSide: BorderSide(
-          color: Colors.white.withOpacity(0.05),
-        ),
+        borderSide: BorderSide(color: Colors.white.withOpacity(0.05)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(18),
-        borderSide: BorderSide(
-          color: orange,
-          width: 1.5,
-        ),
+        borderSide: BorderSide(color: orange, width: 1.5),
       ),
     );
   }

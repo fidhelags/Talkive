@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../services/session_service.dart';
 import '../services/notification_service.dart';
+import 'package:talkive_mobile/config.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -43,7 +44,7 @@ class _LoginPageState extends State<LoginPage> {
 
     try {
       final response = await http.post(
-        Uri.parse('http://10.0.2.2:8080/api/auth/login'),
+        Uri.parse('${AppConfig.baseUrl}/api/auth/login'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({
           'email': _emailController.text.trim(),
@@ -65,7 +66,7 @@ class _LoginPageState extends State<LoginPage> {
         final fcmToken = await NotificationService.getToken();
         if (fcmToken != null) {
           await http.post(
-            Uri.parse('http://10.0.2.2:8080/api/users/${data['id']}/fcm-token'),
+            Uri.parse('${AppConfig.baseUrl}/api/users/${data['id']}/fcm-token'),
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode({'token': fcmToken}),
           );
@@ -291,20 +292,23 @@ class _LoginPageState extends State<LoginPage> {
                           const SizedBox(height: 30),
 
                           Align(
-                          alignment: Alignment.centerRight,
-                          child: TextButton(
-                            onPressed: () {
-                              Navigator.pushNamed(context, '/forgot-password');
-                            },
-                            child: const Text(
-                              'Forgot Password?',
-                              style: TextStyle(
-                                color: orange,
-                                fontWeight: FontWeight.w600,
+                            alignment: Alignment.centerRight,
+                            child: TextButton(
+                              onPressed: () {
+                                Navigator.pushNamed(
+                                  context,
+                                  '/forgot-password',
+                                );
+                              },
+                              child: const Text(
+                                'Forgot Password?',
+                                style: TextStyle(
+                                  color: orange,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ),
-                        ),
 
                           // LOGIN BUTTON
                           SizedBox(

@@ -218,7 +218,7 @@ public class PdfReportService {
         );
         PdfPCell cell = new PdfPCell(new Phrase(text == null ? "-" : text, font));
         cell.setBorder(Rectangle.NO_BORDER);
-        cell.setPaddingBottom(8);
+        cell.setPaddingBottom(3);
         return cell;
     }
 

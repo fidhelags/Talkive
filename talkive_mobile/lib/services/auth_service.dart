@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'user_session.dart';
+import 'package:talkive_mobile/config.dart';
 
 class LoginResult {
   final bool success;
@@ -22,7 +23,7 @@ class RegisterResult {
 }
 
 class AuthService {
-  static const String baseUrl = 'http://10.0.2.2:8080';
+  static const String baseUrl = AppConfig.baseUrl;
 
   static Future<LoginResult> login({
     required String email,

@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'app_colors.dart';
 import 'top_bar.dart';
 import '../services/session_service.dart';
+import 'package:talkive_mobile/config.dart';
 
 class ProfilePage extends StatefulWidget {
   final int userId;
@@ -50,7 +51,7 @@ class _ProfilePageState extends State<ProfilePage> {
   Future<void> _refreshFromServer() async {
     try {
       final response = await http.get(
-        Uri.parse('http://10.0.2.2:8080/api/users/${widget.userId}'),
+        Uri.parse('${AppConfig.baseUrl}/api/users/${widget.userId}'),
       );
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
@@ -88,7 +89,7 @@ class _ProfilePageState extends State<ProfilePage> {
       }
 
       final response = await http.put(
-        Uri.parse('http://10.0.2.2:8080/api/users/${widget.userId}'),
+        Uri.parse('${AppConfig.baseUrl}/api/users/${widget.userId}'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode(body),
       );
@@ -174,7 +175,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
               try {
                 await http.delete(
-                  Uri.parse('http://10.0.2.2:8080/api/users/${widget.userId}'),
+                  Uri.parse('${AppConfig.baseUrl}/api/users/${widget.userId}'),
                 );
               } catch (e) {
                 debugPrint('Delete error: $e');
