@@ -1,7 +1,7 @@
 # Talkive
 
 > **Repository:** https://github.com/fidhelags/Talkive
-> **Branch:** `web-mobile-fixed`
+> **Branch:** `final-combined`
 
 ## Informasi Setup
 
@@ -18,7 +18,7 @@ Untuk keperluan instalasi dan pengujian aplikasi, silakan memperoleh folder **Se
 ```bash
 git clone https://github.com/fidhelags/Talkive.git
 cd Talkive
-git checkout web-mobile-fixed
+git checkout final-combined
 ```
 
 ### 2. Setup Database
@@ -99,10 +99,10 @@ ngrok http 8080
 
 ## Akun Pengujian
 
-| Role    | Email                                         | Password     |
-| ------- | --------------------------------------------- | ------------ |
-| Tutor   | [ragil@gmail.com](mailto:ragil@gmail.com)     | @Tutor123    |
-| Tutor   | [rafly@gmail.com](mailto:rafly@gmail.com)     | @Tutor123    |
-| Student | [yudis@gmail.com](mailto:yudis@gmail.com)     | @Yudis123    |
-| Student | [fidhela@gmail.com](mailto:fidhela@gmail.com) | @User123     |
-| Student | [fadhil@gmail.com](mailto:fadhil@gmail.com)   | @User123     |
+| Role    | Email                                         | Password  |
+| ------- | --------------------------------------------- | --------- |
+| Tutor   | [ragil@gmail.com](mailto:ragil@gmail.com)     | @Tutor123 |
+| Tutor   | [rafly@gmail.com](mailto:rafly@gmail.com)     | @Tutor123 |
+| Student | [yudis@gmail.com](mailto:yudis@gmail.com)     | @Yudis123 |
+| Student | [fidhela@gmail.com](mailto:fidhela@gmail.com) | @User123  |
+| Student | [fadhil@gmail.com](mailto:fadhil@gmail.com)   | @User123  |
